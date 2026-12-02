@@ -18,6 +18,14 @@ npm run typecheck  # TypeScript only
 npm run build      # typecheck + production build into dist/
 ```
 
+## Deploy (GitHub Pages)
+
+The live site is https://itzsourabhkumar.github.io/DSA-for-interview/. The repo holds source code (`index.html` loads `/src/main.tsx`), which browsers can't run directly, so Pages must serve the **built** app.
+
+- `.github/workflows/deploy-pages.yml` runs the tests, builds and deploys `dist/` on every push to `main`. It can also be run by hand from the Actions tab.
+- `vite.config.ts` sets `base: '/DSA-for-interview/'` for builds so asset URLs include the repo subpath. If the repo is renamed or a custom domain is used, change it there.
+- One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**. If Pages is set to "Deploy from a branch", it serves the raw source and the page stays blank.
+
 ## How scheduling works
 
 The scheduler (`src/lib/scheduler.ts`) is capacity-based. It does not spread tasks evenly over the date range.
